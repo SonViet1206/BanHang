@@ -1,0 +1,251 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Poppins, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary: #003366;
+    --primary-light: #0055aa;
+    --accent: #00d2ff;
+    --accent2: #0167ff;
+
+    --text: #1a1a1a;
+    --text-light: #6f6f6f;
+    --white: #ffffff;
+
+    --card-bg: #ffffff;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --footer-bg: #001a33;
+}
+
+/* ============ HEADER ============ */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+
+    background: rgba(0, 51, 102, 0.85);
+    backdrop-filter: blur(10px);
+
+    color: var(--white);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.Logo {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+header nav ul li a {
+    color: var(--white);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 16px;
+    position: relative;
+    padding-bottom: 3px;
+}
+
+header nav ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 2px;
+    width: 0%;
+    background: var(--accent);
+    transition: 0.3s;
+}
+
+header nav ul li a:hover::after {
+    width: 100%;
+}
+
+body {
+    padding-top: 80px;
+}
+
+/* ============ HERO ============ */
+
+.Introduce {
+    height: 600px;
+    background: linear-gradient(130deg, #003366, #0167ff);
+    color: var(--white);
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 25px;
+
+    padding: 0 20px;
+}
+
+.Introduce h1 {
+    font-size: 60px;
+    font-weight: 800;
+}
+
+.Introduce p {
+    font-size: 22px;
+    opacity: 0.9;
+}
+
+.Introduce button {
+    width: 180px;
+    height: 55px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+
+    background: linear-gradient(130deg, #00d2ff, #0066ff);
+    color: var(--white);
+    transition: 0.3s;
+}
+
+.Introduce button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* ============ PRODUCTS ============ */
+
+.product {
+    padding: 50px 20px;
+    background: #f2f6ff;
+    text-align: center;
+}
+
+.product h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: var(--primary);
+}
+
+.product1 {
+    display: grid;
+    gap: 25px;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.tag {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: 0.3s;
+}
+
+.tag:hover {
+    transform: translateY(-5px);
+}
+
+.tag img {
+    width: 100%;
+    border-radius: 12px;
+    transition: 0.4s;
+}
+
+.tag img:hover {
+    transform: scale(1.07);
+}
+
+.tag p {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.tag span {
+    font-size: 20px;
+    color: var(--accent2);
+    font-weight: bold;
+}
+
+/* ============ FOOTER ============ */
+
+footer {
+    background: var(--footer-bg);
+    color: var(--white);
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+}
+
+/* ============ BACK TO TOP ============ */
+
+#topBtn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--accent2);
+    color: white;
+    width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+    border: none;
+    font-size: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+
+    transition: 0.3s;
+}
+
+#topBtn:hover {
+    transform: translateY(-5px);
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media(max-width: 992px) {
+    .product1 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .Introduce h1 {
+        font-size: 40px;
+    }
+
+    .product1 {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 0 20px;
+    }
+
+    header nav ul {
+        gap: 15px;
+    }
+}
